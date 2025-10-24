@@ -4,6 +4,10 @@ from math import floor as flr
 import tkinter
 from tkinter import *
 from tkinter import ttk
+import subprocess
+
+subprocess.Popen(["python", "reddit_display.py"])
+
 root = Tk()
 
 BEYOND_BOARD = (2000, 2000)
@@ -255,6 +259,7 @@ class RandomPellets():
         self.numPellets = numPellets
         self.availablePositions = self.setPositions(self.world)
         self.pellets = self.genPellets()
+
         
     def genPellets(self):
         pellets = []
@@ -305,6 +310,8 @@ class RandomPellets():
 class Game():
     def __init__(self):
         pygame.init()
+        self.font = pygame.font.Font(None, 28)
+        self.screen = pygame.display.set_mode((800, 600)) 
         self.field_dimensions = BOARD
         self.world_dimensions = BEYOND_BOARD
         self.camera_dimensions = (500, 500)
@@ -361,7 +368,6 @@ class Game():
 
     def game_loop(self):
         self.running = True
-
         self.pause()
         while(self.running):
             for event in pygame.event.get():
